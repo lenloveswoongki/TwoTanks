@@ -1,7 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Pool.h"
+#include "Engine/Engine.h"
+
 
 // Sets default values for this component's properties
 UPool::UPool()
@@ -30,6 +31,7 @@ void UPool::InitializePool(TSubclassOf<APoolableActor> PoolableActor, int32 Pool
 void UPool::ReturnActor(APoolableActor* PoolableActor)
 {
 	PoolableActors.Add(PoolableActor);
+	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Green, TEXT("Actor returned"));
 }
 
 APoolableActor* UPool::GetActor()

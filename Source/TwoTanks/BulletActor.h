@@ -21,10 +21,16 @@ class TWOTANKS_API ABulletActor : public APoolableActor
 public:
 
 	ABulletActor();
+	
+	UFUNCTION(BlueprintCallable, Category = "Bullet")
+	void SetLifeTime(float NewLifeTime);
 
+	UFUNCTION(BlueprintCallable, Category = "Bullet")
+	void SetSpeed(float NewSpeed);
+	
 	UFUNCTION()
 	void StartDestructionCountdown();
-	
+
 	virtual void ActivateActor() override;
 	
 	virtual void DeactivateActor() override;

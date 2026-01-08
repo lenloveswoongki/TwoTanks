@@ -10,6 +10,8 @@ ABulletActor::ABulletActor()
 	ProjectileComponent = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComponent"));
 }
 
+
+
 void ABulletActor::ActivateActor()
 {
 	Super::ActivateActor();
@@ -17,6 +19,8 @@ void ABulletActor::ActivateActor()
 	{
 		ProjectileComponent->Activate();
 		ProjectileComponent->Velocity = GetActorForwardVector() * BulletSpeed;
+		ProjectileComponent->MaxSpeed = BulletSpeed;
+		StartDestructionCountdown();
 	}
 }
 
@@ -48,3 +52,12 @@ void ABulletActor::StartDestructionCountdown()
 	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &ABulletActor::DeactivateActor, LifeTime, false);
 }
 
+void ABulletActor::SetLifeTime(float NewLifeTime)
+{
+	LifeTime = NewLifeTime;
+}
+
+void ABulletActor::SetSpeed(float NewSpeed)
+{
+	BulletSpeed = NewSpeed;
+}

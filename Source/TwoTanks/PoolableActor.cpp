@@ -28,6 +28,7 @@ void APoolableActor::DeactivateActor()
 	SetActorEnableCollision(false);
 	SetActorHiddenInGame(true);
 	bIsActive = false;
+	UnSpawn();
 }
 
 void APoolableActor::UnSpawn()

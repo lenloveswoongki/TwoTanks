@@ -20,10 +20,11 @@ void UHealthComponent::TakeDamage(int32 DamageAmount)
 	
 	if (HealthPoints < 1)
 	{
-		OnHealthEqualsZero.Broadcast();
+		OnHealthZero.Broadcast();
+		OnHealthEqualsZero();
 		return;
 	}
-	OnHealthChanged.Broadcast();
+	OnHealthChanged();
 }
 
 void UHealthComponent::RecoverHealthPoints(int32 HealPoints)
@@ -31,12 +32,21 @@ void UHealthComponent::RecoverHealthPoints(int32 HealPoints)
 	HealthPoints += GetHealthPoints();
 	HealthPoints = FMath::Clamp(HealthPoints, 0, MaxHealthPoints);
 
-	OnHealthChanged.Broadcast();
+	OnHealthChanged();
 }
 
 int32 UHealthComponent::GetHealthPoints()
 {
 	return HealthPoints;
 }
+
+void UHealthComponent::OnHealthChanged_Implementation()
+{
+}
+
+void UHealthComponent::OnHealthEqualsZero_Implementation()
+{
+}
+
 
 

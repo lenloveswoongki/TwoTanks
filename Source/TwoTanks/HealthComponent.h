@@ -6,8 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "HealthComponent.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHealthEqualsZero);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHealthChanged);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHealthZero);
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class TWOTANKS_API UHealthComponent : public UActorComponent
@@ -37,9 +36,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Health")
 	int32 GetHealthPoints();
 
-	UPROPERTY(BlueprintAssignable, Category="Health")
-	FOnHealthEqualsZero OnHealthEqualsZero;
+	UFUNCTION(BlueprintNativeEvent, Category="Health")
+	void OnHealthEqualsZero();
 	
+	UFUNCTION(BlueprintNativeEvent, Category="Health")
+	void OnHealthChanged();
+
 	UPROPERTY(BlueprintAssignable, Category="Health")
-	FOnHealthChanged OnHealthChanged;
+	FOnHealthZero OnHealthZero;
 };
